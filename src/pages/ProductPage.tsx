@@ -219,6 +219,48 @@ export function ProductPage({ products, setProducts, onAdd }: Props) {
               />
             </div>
 
+            <div className="border-t pt-4 space-y-3">
+              <p className="text-sm text-slate-500">Images</p>
+
+              {/* Existing images */}
+              <div className="grid grid-cols-3 gap-2">
+                {local.images.map((img, i) => (
+                  <div key={i} className="relative group">
+                    <img
+                      src={img}
+                      className="h-20 w-full object-cover rounded-lg border"
+                    />
+
+                    <button
+                      onClick={() =>
+                        setLocal({
+                          ...local,
+                          images: local.images.filter((_, idx) => idx !== i),
+                        })
+                      }
+                      className="
+            absolute top-1 right-1
+            bg-black/60 text-white text-xs
+            rounded-full px-2 opacity-0 group-hover:opacity-100
+          "
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Add new image */}
+              <AddImage
+                onAdd={(url: string) =>
+                  setLocal({
+                    ...local,
+                    images: [...local.images, url],
+                  })
+                }
+              />
+            </div>
+
             <div className="flex gap-4 pt-6">
               <button
                 onClick={save}
@@ -283,6 +325,32 @@ function Textarea({ label, value, onChange }: any) {
         rows={3}
         className="w-full border rounded-lg p-2 text-sm"
       />
+    </div>
+  );
+}
+
+function AddImage({ onAdd }: any) {
+  const [url, setUrl] = useState("");
+
+  return (
+    <div className="flex gap-2 pt-2">
+      <input
+        placeholder="Paste image URL..."
+        value={url}
+        onChange={(e) => setUrl(e.target.value)}
+        className="flex-1 border rounded-lg p-2 text-sm"
+      />
+
+      <button
+        onClick={() => {
+          if (!url) return;
+          onAdd(url);
+          setUrl("");
+        }}
+        className="bg-emerald-700 text-white px-4 rounded-lg text-sm"
+      >
+        Add
+      </button>
     </div>
   );
 }
